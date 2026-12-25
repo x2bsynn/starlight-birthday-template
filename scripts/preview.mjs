@@ -2,13 +2,15 @@
 import { createServer } from "node:http";
 import { pathToFileURL } from "node:url";
 import { clock, send } from "../src/server/clock.js";
-import page, {renderScene} from "../api/page.js";
+import page, { renderScene } from "../api/page.js";
 import time from "../api/time.js";
 import { greetings, localDate } from "../src/server/greetings.js";
 import { config } from "../src/server/config.js";
 import { serveMusic } from "../src/server/music-assets.js";
 
-const eventNames = Object.fromEntries(config.events.map(item=>[item.date,item.date]));
+const eventNames = Object.fromEntries(
+  config.events.map((item) => [item.date, item.date]),
+);
 const escapeHTML = (s) =>
   String(s).replace(
     /[&<>"']/g,
@@ -32,13 +34,19 @@ const toolbar =
 
 export function previewInstant(event, phase = "now") {
   const birthday = clock().midnight;
-  if (event === "normal") { let stamp=birthday-3*86400000;while(greetings[localDate(stamp)])stamp-=86400000;return stamp; }
+  if (event === "normal") {
+    let stamp = birthday - 3 * 86400000;
+    while (greetings[localDate(stamp)]) stamp -= 86400000;
+    return stamp;
+  }
   if (event === "final-day") return birthday - 86400000 - 10000;
   if (event === "reveal") return birthday - 10000;
   if (event === "birthday") return birthday;
-  const date = eventNames[event] || config.events.find(item=>item.effect===event)?.date;
+  const date =
+    eventNames[event] ||
+    config.events.find((item) => item.effect === event)?.date;
   if (!date || !greetings[date]) return null;
-  const start = Date.parse(date + "T00:00:00"+config.utcOffset);
+  const start = Date.parse(date + "T00:00:00" + config.utcOffset);
   if (phase === "now") return start;
   if (phase === "start") return start - 10000;
   if (phase === "end") return start + 86400000 - 10000;
@@ -85,7 +93,7 @@ export function createPreviewServer() {
       });
       return;
     }
-    if (serveMusic(u.pathname,res)) return;
+    if (serveMusic(u.pathname, res)) return;
     if (u.pathname === "/api/time") {
       withClock(() => time(req, res));
       return;
