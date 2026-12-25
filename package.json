@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/test.mjs",
+    "start": "node scripts/local.mjs",
+    "preview": "node scripts/preview.mjs",
+    "setup": "node scripts/setup.mjs"
+  },
+  "name": "starlight-birthday-template",
+  "version": "1.0.0",
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,11 @@
+# Private customizations and local deployment credentials
+config.local.json
+.env
+.env.*
+!.env.example
+.vercel/
+node_modules/
+*.log
+.DS_Store
+# User-supplied music. Explicitly review rights before force-adding audio.
+public/music/*.mp3

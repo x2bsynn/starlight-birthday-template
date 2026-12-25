@@ -1,0 +1,15 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "functions": {
+    "api/page.js": {
+      "includeFiles": "src/scenes/*.html"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/page"
+    }
+  ]
+}

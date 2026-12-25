@@ -1,0 +1,78 @@
+{
+  "siteTitle": "Starlight",
+  "revealDate": "2030-12-01",
+  "revealTime": "00:00:00",
+  "utcOffset": "+00:00",
+  "card": {
+    "person": "Friend",
+    "recipient": "",
+    "message": "Happy birthday, [Name]!\n\nMay this new chapter bring joy, adventure, and wonderful memories. Wishing you a day as bright as the stars.\n\nEnjoy your special day!",
+    "closing": "With warm wishes,",
+    "sender": "Someone who cares",
+    "watermarkName": "",
+    "giftText": "Here’s a gift for you.",
+    "showDate": true,
+    "cycleGreetings": true
+  },
+  "theme": {
+    "skySeed": 12345,
+    "showChess": false,
+    "showConstellation": true,
+    "showMoon": true,
+    "flowerColors": {
+      "violet": "#9133e8",
+      "lilac": "#d485ff",
+      "blush": "#ff6ec2",
+      "pearl": "#ffd9ff",
+      "plum": "#450f70",
+      "green": "#4a6e30",
+      "sage": "#8fa64d",
+      "gold": "#ffb04f",
+      "cream": "#ffe8a8"
+    },
+    "nameStyle": "elegant"
+  },
+  "music": {
+    "enabled": false,
+    "autoStart": true,
+    "volume": 0.55,
+    "tracks": {
+      "normal": "scene-01.mp3",
+      "christmas": "scene-02.mp3",
+      "new-year": "scene-03.mp3",
+      "valentine": "scene-04.mp3",
+      "may-birthday": "scene-05.mp3",
+      "birthday": "scene-06.mp3"
+    }
+  },
+  "events": [
+    {
+      "date": "2029-12-25",
+      "effect": "christmas",
+      "greeting": "Merry Christmas",
+      "name": "Friend",
+      "note": "Wishing you a joyful holiday!"
+    },
+    {
+      "date": "2030-01-01",
+      "effect": "new-year",
+      "greeting": "Happy New Year",
+      "name": "Friend",
+      "note": "Here’s to a bright new year!"
+    },
+    {
+      "date": "2030-02-14",
+      "effect": "valentine",
+      "greeting": "Happy Valentine’s Day",
+      "name": "Friend",
+      "note": "Sending warm wishes!"
+    },
+    {
+      "date": "2030-04-15",
+      "effect": "may-birthday",
+      "greeting": "Happy Birthday",
+      "name": "Guest",
+      "note": "Have a wonderful day!"
+    }
+  ]
+}
