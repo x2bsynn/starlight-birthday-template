@@ -188,6 +188,30 @@ The suggested repository name is **starlight-birthday-template**. Extract the ar
 - This is a **time gate, not authentication**. After release, anyone who can open the URL can view, save or share the letter and image. The countdown's deadline and active seasonal greeting are visible. For an invitation-only letter, add proper authentication/authorization before deploying.
 - URL obscurity, the `private` directory and no-index hints do not guarantee secrecy. Never enter credentials or truly confidential information into the card.
 
+## Acknowledgments
+
+### Original Inspiration
+
+Special thanks to [Toha (@cloneyou)](https://github.com/cloneyou)
+for the [ulip-point-lines](https://github.com/cloneyou/ulip-point-lines)
+project, which served as the initial reference for Starlight's
+botanical visualization and flower-rendering implementation.
+
+Starlight expands upon the concept through celestial animations,
+butterfly choreography, interactive letters, multilingual
+greetings, countdown transitions, and customizable themes.
+
+### Typography
+
+- [Carlito](https://github.com/googlefonts/carlito)
+- [Caveat](https://github.com/googlefonts/caveat)
+- [Manrope](https://github.com/googlefonts/manrope)
+- [Playfair Display](https://github.com/clauseggers/Playfair-Display)
+
+The bundled fonts are distributed under the SIL Open Font
+License. Their respective licenses are available in the
+[licenses](./licenses) directory.
+
 ## Licensing and credits
 
 The repository includes notices in `licenses/` for the bundled fonts under the SIL Open Font License. No project-wide license is selected here; before making the repository a reusable open-source project, verify rights to all upstream code and assets and choose a license you are authorized to grant. Respect the terms of any fonts, music, images or code you add. The template contains no bundled recordings or personal photos. It uses only generic procedural motifs and example content.
