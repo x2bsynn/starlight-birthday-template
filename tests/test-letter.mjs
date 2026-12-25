@@ -90,15 +90,15 @@ for (const reduced of [false, true]) {
 }
 assert.match(
   scene,
-  /#prompt\s*\{z-index:12!important; pointer-events:auto; touch-action:manipulation/,
+  /#prompt\s*\{\s*z-index:\s*12\s*!important;\s*pointer-events:\s*auto;\s*touch-action:\s*manipulation/,
 );
 assert.match(
   scene,
-  /#flight\s*\{z-index:9!important; pointer-events:none!important/,
+  /#flight\s*\{\s*z-index:\s*9\s*!important;\s*pointer-events:\s*none\s*!important/,
 );
 assert.match(
   scene,
-  /@font-face\s*\{font-family:Celebrant;src:url\(data:font\/ttf;base64,/,
+  /@font-face\s*\{\s*font-family:\s*Celebrant;\s*src:\s*url\(data:font\/ttf;base64,/,
 );
 console.log(
   "Passed envelope click binding, letter watchdog without graphics, normal and reduced-motion arrival, hung CSS animation timeout, double click, reopening, replay timer cancellation, touch and layer rules, embedded celebrant font.",

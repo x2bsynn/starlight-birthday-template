@@ -2,27 +2,30 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 const countdown = readFileSync("src/scenes/countdown.html", "utf8");
 const birthday = readFileSync("src/scenes/birthday.html", "utf8");
-assert(countdown.includes("const count=Math.min(w,h)<600?16:26;"));
+assert.match(countdown, /const count\s*=\s*Math\.min\(w,\s*h\)\s*<\s*600\s*\?\s*16\s*:\s*26;/);
 assert(
-  countdown.includes(
-    "const a=birds[j][2]+u*1.85,k=1+2.6*Math.max(0,1-u/.85, (t-3.45-j*.025)/.9);",
+  /const a\s*=\s*birds\[j\]\[2\]\s*\+\s*u\s*\*\s*1\.85,\s*k\s*=\s*1\s*\+\s*2\.6\s*\*\s*Math\.max\(0,\s*1\s*-\s*u\s*\/\s*\.85,\s*\(t\s*-\s*3\.45\s*-\s*j\s*\*\s*\.025\)\s*\/\s*\.9\);/.test(
+    countdown,
   ),
 );
-assert(countdown.includes("if(t<5.7)requestAnimationFrame(paint);else done()"));
-assert(countdown.includes("duration:950,fill:'forwards'"));
+assert.match(
+  countdown,
+  /if\s*\(t\s*<\s*5\.7\)\s*requestAnimationFrame\(paint\);\s*else\s*done\(\)/,
+);
+assert.match(countdown, /duration:\s*950,\s*fill:\s*'forwards'/);
 assert(
-  countdown.includes(
-    "const face=i?getComputedStyle(document.getElementById('name')).fontFamily",
+  /const face\s*=\s*i\s*\?\s*getComputedStyle\(document\.getElementById\('name'\)\)\.fontFamily/.test(
+    countdown,
   ),
 );
-assert(countdown.includes("window.writtenIntro=true"));
-assert.match(birthday, /#name \{font-family:Celebrant,/);
+assert.match(countdown, /window\.writtenIntro\s*=\s*true/);
+assert.match(birthday, /#name\s*\{\s*font-family:\s*Celebrant,/);
 assert.equal(
   JSON.parse(birthday.match(/const birthdayGreetings = (\[\[.*?\]\])/)[1])
     .length,
   16,
 );
-assert(birthday.includes("size*available*.94/width"));
+assert.match(birthday, /size\s*\*\s*available\s*\*\s*\.94\s*\/\s*width/);
 assert(!countdown.includes("card.message"));
 console.log(
   "Passed Starlight swarm density, original flight path, original timings, caption font, mobile fit, name privacy, and 16-language preservation.",
